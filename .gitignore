@@ -1,0 +1,9 @@
+fastf1_cache/
+__pycache__/
+.venv/
+*.pyc
+*.pyo
+.env
+.env.*
+.ipynb_checkpoints/
+.DS_Store
