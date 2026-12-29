@@ -1,0 +1,76 @@
+{
+  "regression_permutation_importance": {
+    "tyre_life": 0.1707,
+    "stint": 0.005,
+    "race_fraction": 0.1711,
+    "fuel_load_est": 0.1726,
+    "track_temp": 0.0577,
+    "air_temp": 0.0003,
+    "humidity": 0.0172,
+    "fresh_tyre": 0.0094,
+    "compound": 0.0011,
+    "driver": 0.0631,
+    "team": 0.2356,
+    "circuit": 0.1078
+  },
+  "classification_permutation_importance": {
+    "tyre_life": 0.2607,
+    "stint": 0.0096,
+    "race_fraction": 0.0173,
+    "laps_remaining": 0.0304,
+    "lap_time_delta_s": 0.0547,
+    "pace_trend_s": 0.0015,
+    "track_temp": 0.0158,
+    "air_temp": 0.0252,
+    "position": 0.0182,
+    "fresh_tyre": 0.0056,
+    "compound": 0.032,
+    "team": 0.0056,
+    "circuit": 0.0054
+  },
+  "tire_degradation": {
+    "SOFT": {
+      "n_laps": 1653,
+      "age_range": [
+        2,
+        20
+      ],
+      "linear_loss_s_per_lap": 0.123,
+      "loss_before_s_per_lap": 0.123,
+      "loss_after_s_per_lap": null,
+      "tire_cliff_lap": null,
+      "candidate_breakpoint_lap": 6,
+      "delta_bic": -0.81,
+      "winner_loss_s_per_lap": 0.0589
+    },
+    "MEDIUM": {
+      "n_laps": 2807,
+      "age_range": [
+        2,
+        28
+      ],
+      "linear_loss_s_per_lap": 0.0606,
+      "loss_before_s_per_lap": 0.0606,
+      "loss_after_s_per_lap": null,
+      "tire_cliff_lap": null,
+      "candidate_breakpoint_lap": null,
+      "delta_bic": null,
+      "winner_loss_s_per_lap": 0.0589
+    },
+    "HARD": {
+      "n_laps": 2504,
+      "age_range": [
+        2,
+        32
+      ],
+      "linear_loss_s_per_lap": 0.0533,
+      "loss_before_s_per_lap": 0.0533,
+      "loss_after_s_per_lap": null,
+      "tire_cliff_lap": null,
+      "candidate_breakpoint_lap": null,
+      "delta_bic": null,
+      "winner_loss_s_per_lap": 0.0589
+    }
+  },
+  "race_progress_effect_s": -3.0053
+}

@@ -1,0 +1,12 @@
+# Evita que Vercel trate el repo como aplicación Python.
+requirements.txt
+src/
+data/f1_race_laps.csv
+models/*.joblib
+models/oof_predictions.csv
+fastf1_cache/
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+.ipynb_checkpoints/

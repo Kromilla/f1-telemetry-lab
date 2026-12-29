@@ -1,0 +1,1928 @@
+{
+  "dataset": {
+    "path": "data/f1_race_laps.csv",
+    "n_races": 8,
+    "races": [
+      "2021_Abu_Dhabi",
+      "2021_Bahrain",
+      "2022_Abu_Dhabi",
+      "2022_Austrian",
+      "2022_Bahrain",
+      "2022_British",
+      "2022_Italian",
+      "2022_Spanish"
+    ],
+    "n_laps": 6964,
+    "n_laps_classifier": 6594,
+    "positive_rate_pit_next_3": 0.141
+  },
+  "validation": "Leave-One-Race-Out externa + RandomizedSearchCV con GroupKFold(4) por carrera dentro de cada fold (CV anidada)",
+  "regression": {
+    "target": "lap_time_delta_s",
+    "features": [
+      "tyre_life",
+      "stint",
+      "race_fraction",
+      "fuel_load_est",
+      "track_temp",
+      "air_temp",
+      "humidity",
+      "fresh_tyre",
+      "compound",
+      "driver",
+      "team",
+      "circuit"
+    ],
+    "selection_metric": "MAE (s) out-of-fold",
+    "best_model": "Ridge",
+    "best_params_final_fit": {
+      "alpha": 30.0
+    },
+    "models": {
+      "Dummy (mediana)": {
+        "tuned": false,
+        "mae_s": 1.0428,
+        "rmse_s": 1.3345,
+        "r2": -0.0001,
+        "mae_mean_by_race_s": 1.0379,
+        "mae_std_by_race_s": 0.1986,
+        "folds": [
+          {
+            "mae_s": 1.1255,
+            "rmse_s": 1.4136,
+            "r2": -0.0006,
+            "held_out_race": "2021_Abu_Dhabi",
+            "n_test": 815
+          },
+          {
+            "mae_s": 1.0604,
+            "rmse_s": 1.3104,
+            "r2": -0.0004,
+            "held_out_race": "2021_Bahrain",
+            "n_test": 848
+          },
+          {
+            "mae_s": 0.9314,
+            "rmse_s": 1.1755,
+            "r2": -0.003,
+            "held_out_race": "2022_Abu_Dhabi",
+            "n_test": 1030
+          },
+          {
+            "mae_s": 0.7259,
+            "rmse_s": 0.9591,
+            "r2": -0.0124,
+            "held_out_race": "2022_Austrian",
+            "n_test": 842
+          },
+          {
+            "mae_s": 1.3946,
+            "rmse_s": 1.7367,
+            "r2": -0.003,
+            "held_out_race": "2022_Bahrain",
+            "n_test": 892
+          },
+          {
+            "mae_s": 1.0899,
+            "rmse_s": 1.343,
+            "r2": -0.0022,
+            "held_out_race": "2022_British",
+            "n_test": 657
+          },
+          {
+            "mae_s": 0.8094,
+            "rmse_s": 1.0959,
+            "r2": -0.0264,
+            "held_out_race": "2022_Italian",
+            "n_test": 778
+          },
+          {
+            "mae_s": 1.1661,
+            "rmse_s": 1.4476,
+            "r2": -0.0,
+            "held_out_race": "2022_Spanish",
+            "n_test": 1102
+          }
+        ]
+      },
+      "Ridge": {
+        "tuned": true,
+        "mae_s": 0.6865,
+        "rmse_s": 0.9089,
+        "r2": 0.5361,
+        "mae_mean_by_race_s": 0.6935,
+        "mae_std_by_race_s": 0.087,
+        "folds": [
+          {
+            "mae_s": 0.7758,
+            "rmse_s": 0.9807,
+            "r2": 0.5184,
+            "held_out_race": "2021_Abu_Dhabi",
+            "n_test": 815
+          },
+          {
+            "mae_s": 0.6029,
+            "rmse_s": 0.7921,
+            "r2": 0.6345,
+            "held_out_race": "2021_Bahrain",
+            "n_test": 848
+          },
+          {
+            "mae_s": 0.5259,
+            "rmse_s": 0.758,
+            "r2": 0.5829,
+            "held_out_race": "2022_Abu_Dhabi",
+            "n_test": 1030
+          },
+          {
+            "mae_s": 0.6647,
+            "rmse_s": 0.8233,
+            "r2": 0.2539,
+            "held_out_race": "2022_Austrian",
+            "n_test": 842
+          },
+          {
+            "mae_s": 0.7891,
+            "rmse_s": 1.0252,
+            "r2": 0.6504,
+            "held_out_race": "2022_Bahrain",
+            "n_test": 892
+          },
+          {
+            "mae_s": 0.7598,
+            "rmse_s": 1.0186,
+            "r2": 0.4235,
+            "held_out_race": "2022_British",
+            "n_test": 657
+          },
+          {
+            "mae_s": 0.7475,
+            "rmse_s": 0.8979,
+            "r2": 0.311,
+            "held_out_race": "2022_Italian",
+            "n_test": 778
+          },
+          {
+            "mae_s": 0.682,
+            "rmse_s": 0.9656,
+            "r2": 0.5551,
+            "held_out_race": "2022_Spanish",
+            "n_test": 1102
+          }
+        ]
+      },
+      "Random Forest": {
+        "tuned": true,
+        "mae_s": 0.7593,
+        "rmse_s": 0.9785,
+        "r2": 0.4623,
+        "mae_mean_by_race_s": 0.764,
+        "mae_std_by_race_s": 0.0784,
+        "folds": [
+          {
+            "mae_s": 0.7923,
+            "rmse_s": 0.9836,
+            "r2": 0.5155,
+            "held_out_race": "2021_Abu_Dhabi",
+            "n_test": 815
+          },
+          {
+            "mae_s": 0.6942,
+            "rmse_s": 0.8967,
+            "r2": 0.5315,
+            "held_out_race": "2021_Bahrain",
+            "n_test": 848
+          },
+          {
+            "mae_s": 0.6147,
+            "rmse_s": 0.8432,
+            "r2": 0.4839,
+            "held_out_race": "2022_Abu_Dhabi",
+            "n_test": 1030
+          },
+          {
+            "mae_s": 0.8633,
+            "rmse_s": 1.0582,
+            "r2": -0.2326,
+            "held_out_race": "2022_Austrian",
+            "n_test": 842
+          },
+          {
+            "mae_s": 0.8646,
+            "rmse_s": 1.1118,
+            "r2": 0.589,
+            "held_out_race": "2022_Bahrain",
+            "n_test": 892
+          },
+          {
+            "mae_s": 0.7887,
+            "rmse_s": 1.0202,
+            "r2": 0.4217,
+            "held_out_race": "2022_British",
+            "n_test": 657
+          },
+          {
+            "mae_s": 0.7494,
+            "rmse_s": 0.899,
+            "r2": 0.3093,
+            "held_out_race": "2022_Italian",
+            "n_test": 778
+          },
+          {
+            "mae_s": 0.7448,
+            "rmse_s": 1.0025,
+            "r2": 0.5204,
+            "held_out_race": "2022_Spanish",
+            "n_test": 1102
+          }
+        ]
+      },
+      "Extra Trees": {
+        "tuned": true,
+        "mae_s": 0.7609,
+        "rmse_s": 0.981,
+        "r2": 0.4595,
+        "mae_mean_by_race_s": 0.7662,
+        "mae_std_by_race_s": 0.063,
+        "folds": [
+          {
+            "mae_s": 0.788,
+            "rmse_s": 0.9811,
+            "r2": 0.518,
+            "held_out_race": "2021_Abu_Dhabi",
+            "n_test": 815
+          },
+          {
+            "mae_s": 0.7073,
+            "rmse_s": 0.8851,
+            "r2": 0.5435,
+            "held_out_race": "2021_Bahrain",
+            "n_test": 848
+          },
+          {
+            "mae_s": 0.6546,
+            "rmse_s": 0.8729,
+            "r2": 0.4468,
+            "held_out_race": "2022_Abu_Dhabi",
+            "n_test": 1030
+          },
+          {
+            "mae_s": 0.7589,
+            "rmse_s": 0.9518,
+            "r2": 0.0029,
+            "held_out_race": "2022_Austrian",
+            "n_test": 842
+          },
+          {
+            "mae_s": 0.8667,
+            "rmse_s": 1.1098,
+            "r2": 0.5904,
+            "held_out_race": "2022_Bahrain",
+            "n_test": 892
+          },
+          {
+            "mae_s": 0.8294,
+            "rmse_s": 1.0837,
+            "r2": 0.3474,
+            "held_out_race": "2022_British",
+            "n_test": 657
+          },
+          {
+            "mae_s": 0.787,
+            "rmse_s": 0.9391,
+            "r2": 0.2463,
+            "held_out_race": "2022_Italian",
+            "n_test": 778
+          },
+          {
+            "mae_s": 0.738,
+            "rmse_s": 1.0212,
+            "r2": 0.5023,
+            "held_out_race": "2022_Spanish",
+            "n_test": 1102
+          }
+        ]
+      },
+      "HistGradientBoosting": {
+        "tuned": true,
+        "mae_s": 0.7701,
+        "rmse_s": 0.9904,
+        "r2": 0.4492,
+        "mae_mean_by_race_s": 0.7751,
+        "mae_std_by_race_s": 0.0844,
+        "folds": [
+          {
+            "mae_s": 0.8289,
+            "rmse_s": 1.0015,
+            "r2": 0.4978,
+            "held_out_race": "2021_Abu_Dhabi",
+            "n_test": 815
+          },
+          {
+            "mae_s": 0.7096,
+            "rmse_s": 0.8995,
+            "r2": 0.5286,
+            "held_out_race": "2021_Bahrain",
+            "n_test": 848
+          },
+          {
+            "mae_s": 0.6531,
+            "rmse_s": 0.8787,
+            "r2": 0.4395,
+            "held_out_race": "2022_Abu_Dhabi",
+            "n_test": 1030
+          },
+          {
+            "mae_s": 0.9434,
+            "rmse_s": 1.1473,
+            "r2": -0.4488,
+            "held_out_race": "2022_Austrian",
+            "n_test": 842
+          },
+          {
+            "mae_s": 0.8116,
+            "rmse_s": 1.0636,
+            "r2": 0.6238,
+            "held_out_race": "2022_Bahrain",
+            "n_test": 892
+          },
+          {
+            "mae_s": 0.8003,
+            "rmse_s": 1.0317,
+            "r2": 0.4085,
+            "held_out_race": "2022_British",
+            "n_test": 657
+          },
+          {
+            "mae_s": 0.721,
+            "rmse_s": 0.8764,
+            "r2": 0.3436,
+            "held_out_race": "2022_Italian",
+            "n_test": 778
+          },
+          {
+            "mae_s": 0.7331,
+            "rmse_s": 1.007,
+            "r2": 0.5161,
+            "held_out_race": "2022_Spanish",
+            "n_test": 1102
+          }
+        ]
+      },
+      "LightGBM": {
+        "tuned": true,
+        "mae_s": 0.7835,
+        "rmse_s": 1.0008,
+        "r2": 0.4375,
+        "mae_mean_by_race_s": 0.7882,
+        "mae_std_by_race_s": 0.0824,
+        "folds": [
+          {
+            "mae_s": 0.8116,
+            "rmse_s": 0.9914,
+            "r2": 0.5078,
+            "held_out_race": "2021_Abu_Dhabi",
+            "n_test": 815
+          },
+          {
+            "mae_s": 0.6759,
+            "rmse_s": 0.8584,
+            "r2": 0.5707,
+            "held_out_race": "2021_Bahrain",
+            "n_test": 848
+          },
+          {
+            "mae_s": 0.6561,
+            "rmse_s": 0.8787,
+            "r2": 0.4395,
+            "held_out_race": "2022_Abu_Dhabi",
+            "n_test": 1030
+          },
+          {
+            "mae_s": 0.9334,
+            "rmse_s": 1.1258,
+            "r2": -0.3949,
+            "held_out_race": "2022_Austrian",
+            "n_test": 842
+          },
+          {
+            "mae_s": 0.8223,
+            "rmse_s": 1.0732,
+            "r2": 0.617,
+            "held_out_race": "2022_Bahrain",
+            "n_test": 892
+          },
+          {
+            "mae_s": 0.8244,
+            "rmse_s": 1.0571,
+            "r2": 0.3791,
+            "held_out_race": "2022_British",
+            "n_test": 657
+          },
+          {
+            "mae_s": 0.7982,
+            "rmse_s": 0.9415,
+            "r2": 0.2425,
+            "held_out_race": "2022_Italian",
+            "n_test": 778
+          },
+          {
+            "mae_s": 0.7836,
+            "rmse_s": 1.0589,
+            "r2": 0.4649,
+            "held_out_race": "2022_Spanish",
+            "n_test": 1102
+          }
+        ]
+      },
+      "XGBoost": {
+        "tuned": true,
+        "mae_s": 0.7815,
+        "rmse_s": 0.9996,
+        "r2": 0.4389,
+        "mae_mean_by_race_s": 0.7857,
+        "mae_std_by_race_s": 0.0771,
+        "folds": [
+          {
+            "mae_s": 0.8227,
+            "rmse_s": 1.0129,
+            "r2": 0.4863,
+            "held_out_race": "2021_Abu_Dhabi",
+            "n_test": 815
+          },
+          {
+            "mae_s": 0.6947,
+            "rmse_s": 0.8835,
+            "r2": 0.5452,
+            "held_out_race": "2021_Bahrain",
+            "n_test": 848
+          },
+          {
+            "mae_s": 0.6564,
+            "rmse_s": 0.879,
+            "r2": 0.4392,
+            "held_out_race": "2022_Abu_Dhabi",
+            "n_test": 1030
+          },
+          {
+            "mae_s": 0.9214,
+            "rmse_s": 1.1068,
+            "r2": -0.3482,
+            "held_out_race": "2022_Austrian",
+            "n_test": 842
+          },
+          {
+            "mae_s": 0.8354,
+            "rmse_s": 1.0917,
+            "r2": 0.6037,
+            "held_out_race": "2022_Bahrain",
+            "n_test": 892
+          },
+          {
+            "mae_s": 0.7943,
+            "rmse_s": 1.0202,
+            "r2": 0.4217,
+            "held_out_race": "2022_British",
+            "n_test": 657
+          },
+          {
+            "mae_s": 0.7902,
+            "rmse_s": 0.9515,
+            "r2": 0.2263,
+            "held_out_race": "2022_Italian",
+            "n_test": 778
+          },
+          {
+            "mae_s": 0.7706,
+            "rmse_s": 1.0354,
+            "r2": 0.4884,
+            "held_out_race": "2022_Spanish",
+            "n_test": 1102
+          }
+        ]
+      }
+    }
+  },
+  "classification": {
+    "target": "pit_next_3",
+    "features": [
+      "tyre_life",
+      "stint",
+      "race_fraction",
+      "laps_remaining",
+      "lap_time_delta_s",
+      "pace_trend_s",
+      "track_temp",
+      "air_temp",
+      "position",
+      "fresh_tyre",
+      "compound",
+      "team",
+      "circuit"
+    ],
+    "selection_metric": "ROC-AUC out-of-fold",
+    "best_model": "HistGradientBoosting",
+    "best_params_final_fit": {
+      "min_samples_leaf": 20,
+      "max_leaf_nodes": 7,
+      "max_iter": 200,
+      "learning_rate": 0.03,
+      "l2_regularization": 1.0
+    },
+    "final_threshold": 0.63,
+    "models": {
+      "Dummy (clase mayoritaria)": {
+        "tuned": false,
+        "roc_auc": 0.4316,
+        "pr_auc": 0.1227,
+        "f1_at_0.5": 0.0,
+        "precision_at_0.5": 0.0,
+        "recall_at_0.5": 0.0,
+        "accuracy_at_0.5": 0.859,
+        "f1_tuned_threshold": 0.0,
+        "precision_tuned_threshold": 0.0,
+        "recall_tuned_threshold": 0.0,
+        "roc_auc_mean_by_race": 0.5,
+        "roc_auc_std_by_race": 0.0,
+        "confusion_matrix_at_0.5": {
+          "tn": 5664,
+          "fp": 0,
+          "fn": 930,
+          "tp": 0
+        },
+        "folds": [
+          {
+            "roc_auc": 0.5,
+            "pr_auc": 0.108,
+            "threshold": 0.5,
+            "f1": 0.0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "accuracy": 0.892,
+            "confusion_matrix": {
+              "tn": 710,
+              "fp": 0,
+              "fn": 86,
+              "tp": 0
+            },
+            "metrics_at_0.5": {
+              "f1": 0.0,
+              "precision": 0.0,
+              "recall": 0.0
+            },
+            "held_out_race": "2021_Abu_Dhabi",
+            "n_test": 796
+          },
+          {
+            "roc_auc": 0.5,
+            "pr_auc": 0.1523,
+            "threshold": 0.5,
+            "f1": 0.0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "accuracy": 0.8477,
+            "confusion_matrix": {
+              "tn": 668,
+              "fp": 0,
+              "fn": 120,
+              "tp": 0
+            },
+            "metrics_at_0.5": {
+              "f1": 0.0,
+              "precision": 0.0,
+              "recall": 0.0
+            },
+            "held_out_race": "2021_Bahrain",
+            "n_test": 788
+          },
+          {
+            "roc_auc": 0.5,
+            "pr_auc": 0.105,
+            "threshold": 0.5,
+            "f1": 0.0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "accuracy": 0.895,
+            "confusion_matrix": {
+              "tn": 861,
+              "fp": 0,
+              "fn": 101,
+              "tp": 0
+            },
+            "metrics_at_0.5": {
+              "f1": 0.0,
+              "precision": 0.0,
+              "recall": 0.0
+            },
+            "held_out_race": "2022_Abu_Dhabi",
+            "n_test": 962
+          },
+          {
+            "roc_auc": 0.5,
+            "pr_auc": 0.1446,
+            "threshold": 0.5,
+            "f1": 0.0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "accuracy": 0.8554,
+            "confusion_matrix": {
+              "tn": 710,
+              "fp": 0,
+              "fn": 120,
+              "tp": 0
+            },
+            "metrics_at_0.5": {
+              "f1": 0.0,
+              "precision": 0.0,
+              "recall": 0.0
+            },
+            "held_out_race": "2022_Austrian",
+            "n_test": 830
+          },
+          {
+            "roc_auc": 0.5,
+            "pr_auc": 0.2066,
+            "threshold": 0.5,
+            "f1": 0.0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "accuracy": 0.7934,
+            "confusion_matrix": {
+              "tn": 649,
+              "fp": 0,
+              "fn": 169,
+              "tp": 0
+            },
+            "metrics_at_0.5": {
+              "f1": 0.0,
+              "precision": 0.0,
+              "recall": 0.0
+            },
+            "held_out_race": "2022_Bahrain",
+            "n_test": 818
+          },
+          {
+            "roc_auc": 0.5,
+            "pr_auc": 0.1455,
+            "threshold": 0.5,
+            "f1": 0.0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "accuracy": 0.8545,
+            "confusion_matrix": {
+              "tn": 511,
+              "fp": 0,
+              "fn": 87,
+              "tp": 0
+            },
+            "metrics_at_0.5": {
+              "f1": 0.0,
+              "precision": 0.0,
+              "recall": 0.0
+            },
+            "held_out_race": "2022_British",
+            "n_test": 598
+          },
+          {
+            "roc_auc": 0.5,
+            "pr_auc": 0.1153,
+            "threshold": 0.5,
+            "f1": 0.0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "accuracy": 0.8847,
+            "confusion_matrix": {
+              "tn": 683,
+              "fp": 0,
+              "fn": 89,
+              "tp": 0
+            },
+            "metrics_at_0.5": {
+              "f1": 0.0,
+              "precision": 0.0,
+              "recall": 0.0
+            },
+            "held_out_race": "2022_Italian",
+            "n_test": 772
+          },
+          {
+            "roc_auc": 0.5,
+            "pr_auc": 0.1534,
+            "threshold": 0.5,
+            "f1": 0.0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "accuracy": 0.8466,
+            "confusion_matrix": {
+              "tn": 872,
+              "fp": 0,
+              "fn": 158,
+              "tp": 0
+            },
+            "metrics_at_0.5": {
+              "f1": 0.0,
+              "precision": 0.0,
+              "recall": 0.0
+            },
+            "held_out_race": "2022_Spanish",
+            "n_test": 1030
+          }
+        ]
+      },
+      "Regresión logística": {
+        "tuned": true,
+        "roc_auc": 0.7698,
+        "pr_auc": 0.3305,
+        "f1_at_0.5": 0.4096,
+        "precision_at_0.5": 0.2948,
+        "recall_at_0.5": 0.671,
+        "accuracy_at_0.5": 0.7272,
+        "f1_tuned_threshold": 0.4096,
+        "precision_tuned_threshold": 0.2948,
+        "recall_tuned_threshold": 0.671,
+        "roc_auc_mean_by_race": 0.7989,
+        "roc_auc_std_by_race": 0.0526,
+        "confusion_matrix_at_0.5": {
+          "tn": 4171,
+          "fp": 1493,
+          "fn": 306,
+          "tp": 624
+        },
+        "folds": [
+          {
+            "roc_auc": 0.7837,
+            "pr_auc": 0.3894,
+            "threshold": 0.5,
+            "f1": 0.3631,
+            "precision": 0.239,
+            "recall": 0.7558,
+            "accuracy": 0.7136,
+            "confusion_matrix": {
+              "tn": 503,
+              "fp": 207,
+              "fn": 21,
+              "tp": 65
+            },
+            "metrics_at_0.5": {
+              "f1": 0.36312849162011174,
+              "precision": 0.23897058823529413,
+              "recall": 0.7558139534883721
+            },
+            "held_out_race": "2021_Abu_Dhabi",
+            "n_test": 796
+          },
+          {
+            "roc_auc": 0.8164,
+            "pr_auc": 0.4033,
+            "threshold": 0.5,
+            "f1": 0.3978,
+            "precision": 0.254,
+            "recall": 0.9167,
+            "accuracy": 0.5774,
+            "confusion_matrix": {
+              "tn": 345,
+              "fp": 323,
+              "fn": 10,
+              "tp": 110
+            },
+            "metrics_at_0.5": {
+              "f1": 0.39783001808318263,
+              "precision": 0.2540415704387991,
+              "recall": 0.9166666666666666
+            },
+            "held_out_race": "2021_Bahrain",
+            "n_test": 788
+          },
+          {
+            "roc_auc": 0.7891,
+            "pr_auc": 0.2247,
+            "threshold": 0.5,
+            "f1": 0.369,
+            "precision": 0.2638,
+            "recall": 0.6139,
+            "accuracy": 0.7796,
+            "confusion_matrix": {
+              "tn": 688,
+              "fp": 173,
+              "fn": 39,
+              "tp": 62
+            },
+            "metrics_at_0.5": {
+              "f1": 0.36904761904761907,
+              "precision": 0.26382978723404255,
+              "recall": 0.6138613861386139
+            },
+            "held_out_race": "2022_Abu_Dhabi",
+            "n_test": 962
+          },
+          {
+            "roc_auc": 0.8625,
+            "pr_auc": 0.592,
+            "threshold": 0.5,
+            "f1": 0.5013,
+            "precision": 0.3705,
+            "recall": 0.775,
+            "accuracy": 0.7771,
+            "confusion_matrix": {
+              "tn": 552,
+              "fp": 158,
+              "fn": 27,
+              "tp": 93
+            },
+            "metrics_at_0.5": {
+              "f1": 0.5013477088948787,
+              "precision": 0.3705179282868526,
+              "recall": 0.775
+            },
+            "held_out_race": "2022_Austrian",
+            "n_test": 830
+          },
+          {
+            "roc_auc": 0.772,
+            "pr_auc": 0.5578,
+            "threshold": 0.5,
+            "f1": 0.4679,
+            "precision": 0.3599,
+            "recall": 0.6686,
+            "accuracy": 0.6858,
+            "confusion_matrix": {
+              "tn": 448,
+              "fp": 201,
+              "fn": 56,
+              "tp": 113
+            },
+            "metrics_at_0.5": {
+              "f1": 0.46790890269151136,
+              "precision": 0.35987261146496813,
+              "recall": 0.6686390532544378
+            },
+            "held_out_race": "2022_Bahrain",
+            "n_test": 818
+          },
+          {
+            "roc_auc": 0.6884,
+            "pr_auc": 0.3821,
+            "threshold": 0.5,
+            "f1": 0.3425,
+            "precision": 0.3298,
+            "recall": 0.3563,
+            "accuracy": 0.801,
+            "confusion_matrix": {
+              "tn": 448,
+              "fp": 63,
+              "fn": 56,
+              "tp": 31
+            },
+            "metrics_at_0.5": {
+              "f1": 0.3425414364640884,
+              "precision": 0.32978723404255317,
+              "recall": 0.3563218390804598
+            },
+            "held_out_race": "2022_British",
+            "n_test": 598
+          },
+          {
+            "roc_auc": 0.8149,
+            "pr_auc": 0.4142,
+            "threshold": 0.5,
+            "f1": 0.3462,
+            "precision": 0.2114,
+            "recall": 0.9551,
+            "accuracy": 0.5842,
+            "confusion_matrix": {
+              "tn": 366,
+              "fp": 317,
+              "fn": 4,
+              "tp": 85
+            },
+            "metrics_at_0.5": {
+              "f1": 0.34623217922606925,
+              "precision": 0.21144278606965175,
+              "recall": 0.9550561797752809
+            },
+            "held_out_race": "2022_Italian",
+            "n_test": 772
+          },
+          {
+            "roc_auc": 0.8643,
+            "pr_auc": 0.442,
+            "threshold": 0.5,
+            "f1": 0.4745,
+            "precision": 0.5603,
+            "recall": 0.4114,
+            "accuracy": 0.8602,
+            "confusion_matrix": {
+              "tn": 821,
+              "fp": 51,
+              "fn": 93,
+              "tp": 65
+            },
+            "metrics_at_0.5": {
+              "f1": 0.4744525547445255,
+              "precision": 0.5603448275862069,
+              "recall": 0.41139240506329117
+            },
+            "held_out_race": "2022_Spanish",
+            "n_test": 1030
+          }
+        ]
+      },
+      "Random Forest": {
+        "tuned": true,
+        "roc_auc": 0.7694,
+        "pr_auc": 0.3905,
+        "f1_at_0.5": 0.4024,
+        "precision_at_0.5": 0.3192,
+        "recall_at_0.5": 0.5441,
+        "accuracy_at_0.5": 0.7721,
+        "f1_tuned_threshold": 0.4024,
+        "precision_tuned_threshold": 0.3192,
+        "recall_tuned_threshold": 0.5441,
+        "roc_auc_mean_by_race": 0.7804,
+        "roc_auc_std_by_race": 0.0502,
+        "confusion_matrix_at_0.5": {
+          "tn": 4585,
+          "fp": 1079,
+          "fn": 424,
+          "tp": 506
+        },
+        "folds": [
+          {
+            "roc_auc": 0.7488,
+            "pr_auc": 0.3605,
+            "threshold": 0.5,
+            "f1": 0.303,
+            "precision": 0.2049,
+            "recall": 0.5814,
+            "accuracy": 0.7111,
+            "confusion_matrix": {
+              "tn": 516,
+              "fp": 194,
+              "fn": 36,
+              "tp": 50
+            },
+            "metrics_at_0.5": {
+              "f1": 0.30303030303030304,
+              "precision": 0.20491803278688525,
+              "recall": 0.5813953488372093
+            },
+            "held_out_race": "2021_Abu_Dhabi",
+            "n_test": 796
+          },
+          {
+            "roc_auc": 0.8695,
+            "pr_auc": 0.6204,
+            "threshold": 0.5,
+            "f1": 0.4537,
+            "precision": 0.3084,
+            "recall": 0.8583,
+            "accuracy": 0.6853,
+            "confusion_matrix": {
+              "tn": 437,
+              "fp": 231,
+              "fn": 17,
+              "tp": 103
+            },
+            "metrics_at_0.5": {
+              "f1": 0.45374449339207046,
+              "precision": 0.3083832335329341,
+              "recall": 0.8583333333333333
+            },
+            "held_out_race": "2021_Bahrain",
+            "n_test": 788
+          },
+          {
+            "roc_auc": 0.7762,
+            "pr_auc": 0.2465,
+            "threshold": 0.5,
+            "f1": 0.2636,
+            "precision": 0.2437,
+            "recall": 0.2871,
+            "accuracy": 0.8316,
+            "confusion_matrix": {
+              "tn": 771,
+              "fp": 90,
+              "fn": 72,
+              "tp": 29
+            },
+            "metrics_at_0.5": {
+              "f1": 0.2636363636363636,
+              "precision": 0.24369747899159663,
+              "recall": 0.2871287128712871
+            },
+            "held_out_race": "2022_Abu_Dhabi",
+            "n_test": 962
+          },
+          {
+            "roc_auc": 0.7986,
+            "pr_auc": 0.468,
+            "threshold": 0.5,
+            "f1": 0.4452,
+            "precision": 0.3702,
+            "recall": 0.5583,
+            "accuracy": 0.7988,
+            "confusion_matrix": {
+              "tn": 596,
+              "fp": 114,
+              "fn": 53,
+              "tp": 67
+            },
+            "metrics_at_0.5": {
+              "f1": 0.44518272425249167,
+              "precision": 0.3701657458563536,
+              "recall": 0.5583333333333333
+            },
+            "held_out_race": "2022_Austrian",
+            "n_test": 830
+          },
+          {
+            "roc_auc": 0.8207,
+            "pr_auc": 0.6266,
+            "threshold": 0.5,
+            "f1": 0.5671,
+            "precision": 0.4956,
+            "recall": 0.6627,
+            "accuracy": 0.791,
+            "confusion_matrix": {
+              "tn": 535,
+              "fp": 114,
+              "fn": 57,
+              "tp": 112
+            },
+            "metrics_at_0.5": {
+              "f1": 0.5670886075949367,
+              "precision": 0.49557522123893805,
+              "recall": 0.6627218934911243
+            },
+            "held_out_race": "2022_Bahrain",
+            "n_test": 818
+          },
+          {
+            "roc_auc": 0.7096,
+            "pr_auc": 0.2959,
+            "threshold": 0.5,
+            "f1": 0.3805,
+            "precision": 0.3305,
+            "recall": 0.4483,
+            "accuracy": 0.7876,
+            "confusion_matrix": {
+              "tn": 432,
+              "fp": 79,
+              "fn": 48,
+              "tp": 39
+            },
+            "metrics_at_0.5": {
+              "f1": 0.3804878048780488,
+              "precision": 0.3305084745762712,
+              "recall": 0.4482758620689655
+            },
+            "held_out_race": "2022_British",
+            "n_test": 598
+          },
+          {
+            "roc_auc": 0.7189,
+            "pr_auc": 0.2543,
+            "threshold": 0.5,
+            "f1": 0.3276,
+            "precision": 0.2201,
+            "recall": 0.6404,
+            "accuracy": 0.6969,
+            "confusion_matrix": {
+              "tn": 481,
+              "fp": 202,
+              "fn": 32,
+              "tp": 57
+            },
+            "metrics_at_0.5": {
+              "f1": 0.3275862068965517,
+              "precision": 0.22007722007722008,
+              "recall": 0.6404494382022472
+            },
+            "held_out_race": "2022_Italian",
+            "n_test": 772
+          },
+          {
+            "roc_auc": 0.801,
+            "pr_auc": 0.4312,
+            "threshold": 0.5,
+            "f1": 0.374,
+            "precision": 0.4712,
+            "recall": 0.3101,
+            "accuracy": 0.8408,
+            "confusion_matrix": {
+              "tn": 817,
+              "fp": 55,
+              "fn": 109,
+              "tp": 49
+            },
+            "metrics_at_0.5": {
+              "f1": 0.37404580152671757,
+              "precision": 0.47115384615384615,
+              "recall": 0.310126582278481
+            },
+            "held_out_race": "2022_Spanish",
+            "n_test": 1030
+          }
+        ]
+      },
+      "Extra Trees": {
+        "tuned": true,
+        "roc_auc": 0.7497,
+        "pr_auc": 0.3519,
+        "f1_at_0.5": 0.361,
+        "precision_at_0.5": 0.3089,
+        "recall_at_0.5": 0.4344,
+        "accuracy_at_0.5": 0.7831,
+        "f1_tuned_threshold": 0.361,
+        "precision_tuned_threshold": 0.3089,
+        "recall_tuned_threshold": 0.4344,
+        "roc_auc_mean_by_race": 0.7632,
+        "roc_auc_std_by_race": 0.0342,
+        "confusion_matrix_at_0.5": {
+          "tn": 4760,
+          "fp": 904,
+          "fn": 526,
+          "tp": 404
+        },
+        "folds": [
+          {
+            "roc_auc": 0.7572,
+            "pr_auc": 0.3388,
+            "threshold": 0.5,
+            "f1": 0.3186,
+            "precision": 0.2249,
+            "recall": 0.5465,
+            "accuracy": 0.7475,
+            "confusion_matrix": {
+              "tn": 548,
+              "fp": 162,
+              "fn": 39,
+              "tp": 47
+            },
+            "metrics_at_0.5": {
+              "f1": 0.31864406779661014,
+              "precision": 0.22488038277511962,
+              "recall": 0.5465116279069767
+            },
+            "held_out_race": "2021_Abu_Dhabi",
+            "n_test": 796
+          },
+          {
+            "roc_auc": 0.7636,
+            "pr_auc": 0.4091,
+            "threshold": 0.5,
+            "f1": 0.4107,
+            "precision": 0.2725,
+            "recall": 0.8333,
+            "accuracy": 0.6358,
+            "confusion_matrix": {
+              "tn": 401,
+              "fp": 267,
+              "fn": 20,
+              "tp": 100
+            },
+            "metrics_at_0.5": {
+              "f1": 0.4106776180698152,
+              "precision": 0.2724795640326976,
+              "recall": 0.8333333333333334
+            },
+            "held_out_race": "2021_Bahrain",
+            "n_test": 788
+          },
+          {
+            "roc_auc": 0.7363,
+            "pr_auc": 0.2125,
+            "threshold": 0.5,
+            "f1": 0.1932,
+            "precision": 0.2267,
+            "recall": 0.1683,
+            "accuracy": 0.8524,
+            "confusion_matrix": {
+              "tn": 803,
+              "fp": 58,
+              "fn": 84,
+              "tp": 17
+            },
+            "metrics_at_0.5": {
+              "f1": 0.19318181818181818,
+              "precision": 0.22666666666666666,
+              "recall": 0.16831683168316833
+            },
+            "held_out_race": "2022_Abu_Dhabi",
+            "n_test": 962
+          },
+          {
+            "roc_auc": 0.783,
+            "pr_auc": 0.3809,
+            "threshold": 0.5,
+            "f1": 0.1611,
+            "precision": 0.4138,
+            "recall": 0.1,
+            "accuracy": 0.8494,
+            "confusion_matrix": {
+              "tn": 693,
+              "fp": 17,
+              "fn": 108,
+              "tp": 12
+            },
+            "metrics_at_0.5": {
+              "f1": 0.1610738255033557,
+              "precision": 0.41379310344827586,
+              "recall": 0.1
+            },
+            "held_out_race": "2022_Austrian",
+            "n_test": 830
+          },
+          {
+            "roc_auc": 0.8064,
+            "pr_auc": 0.6181,
+            "threshold": 0.5,
+            "f1": 0.5683,
+            "precision": 0.5279,
+            "recall": 0.6154,
+            "accuracy": 0.8068,
+            "confusion_matrix": {
+              "tn": 556,
+              "fp": 93,
+              "fn": 65,
+              "tp": 104
+            },
+            "metrics_at_0.5": {
+              "f1": 0.5683060109289617,
+              "precision": 0.5279187817258884,
+              "recall": 0.6153846153846154
+            },
+            "held_out_race": "2022_Bahrain",
+            "n_test": 818
+          },
+          {
+            "roc_auc": 0.6988,
+            "pr_auc": 0.3313,
+            "threshold": 0.5,
+            "f1": 0.3297,
+            "precision": 0.3158,
+            "recall": 0.3448,
+            "accuracy": 0.796,
+            "confusion_matrix": {
+              "tn": 446,
+              "fp": 65,
+              "fn": 57,
+              "tp": 30
+            },
+            "metrics_at_0.5": {
+              "f1": 0.32967032967032966,
+              "precision": 0.3157894736842105,
+              "recall": 0.3448275862068966
+            },
+            "held_out_race": "2022_British",
+            "n_test": 598
+          },
+          {
+            "roc_auc": 0.7516,
+            "pr_auc": 0.2723,
+            "threshold": 0.5,
+            "f1": 0.2938,
+            "precision": 0.1962,
+            "recall": 0.5843,
+            "accuracy": 0.6762,
+            "confusion_matrix": {
+              "tn": 470,
+              "fp": 213,
+              "fn": 37,
+              "tp": 52
+            },
+            "metrics_at_0.5": {
+              "f1": 0.2937853107344633,
+              "precision": 0.19622641509433963,
+              "recall": 0.5842696629213483
+            },
+            "held_out_race": "2022_Italian",
+            "n_test": 772
+          },
+          {
+            "roc_auc": 0.8088,
+            "pr_auc": 0.455,
+            "threshold": 0.5,
+            "f1": 0.3668,
+            "precision": 0.5915,
+            "recall": 0.2658,
+            "accuracy": 0.8592,
+            "confusion_matrix": {
+              "tn": 843,
+              "fp": 29,
+              "fn": 116,
+              "tp": 42
+            },
+            "metrics_at_0.5": {
+              "f1": 0.36681222707423583,
+              "precision": 0.5915492957746479,
+              "recall": 0.26582278481012656
+            },
+            "held_out_race": "2022_Spanish",
+            "n_test": 1030
+          }
+        ]
+      },
+      "HistGradientBoosting": {
+        "tuned": true,
+        "roc_auc": 0.791,
+        "pr_auc": 0.4246,
+        "f1_at_0.5": 0.4159,
+        "precision_at_0.5": 0.2984,
+        "recall_at_0.5": 0.686,
+        "accuracy_at_0.5": 0.7282,
+        "f1_tuned_threshold": 0.4159,
+        "precision_tuned_threshold": 0.2984,
+        "recall_tuned_threshold": 0.686,
+        "roc_auc_mean_by_race": 0.7996,
+        "roc_auc_std_by_race": 0.0472,
+        "confusion_matrix_at_0.5": {
+          "tn": 4164,
+          "fp": 1500,
+          "fn": 292,
+          "tp": 638
+        },
+        "folds": [
+          {
+            "roc_auc": 0.7741,
+            "pr_auc": 0.4003,
+            "threshold": 0.5,
+            "f1": 0.2967,
+            "precision": 0.1902,
+            "recall": 0.6744,
+            "accuracy": 0.6545,
+            "confusion_matrix": {
+              "tn": 463,
+              "fp": 247,
+              "fn": 28,
+              "tp": 58
+            },
+            "metrics_at_0.5": {
+              "f1": 0.2966751918158568,
+              "precision": 0.1901639344262295,
+              "recall": 0.6744186046511628
+            },
+            "held_out_race": "2021_Abu_Dhabi",
+            "n_test": 796
+          },
+          {
+            "roc_auc": 0.8726,
+            "pr_auc": 0.5915,
+            "threshold": 0.5,
+            "f1": 0.4337,
+            "precision": 0.2857,
+            "recall": 0.9,
+            "accuracy": 0.6421,
+            "confusion_matrix": {
+              "tn": 398,
+              "fp": 270,
+              "fn": 12,
+              "tp": 108
+            },
+            "metrics_at_0.5": {
+              "f1": 0.43373493975903615,
+              "precision": 0.2857142857142857,
+              "recall": 0.9
+            },
+            "held_out_race": "2021_Bahrain",
+            "n_test": 788
+          },
+          {
+            "roc_auc": 0.8123,
+            "pr_auc": 0.265,
+            "threshold": 0.5,
+            "f1": 0.3875,
+            "precision": 0.272,
+            "recall": 0.6733,
+            "accuracy": 0.7765,
+            "confusion_matrix": {
+              "tn": 679,
+              "fp": 182,
+              "fn": 33,
+              "tp": 68
+            },
+            "metrics_at_0.5": {
+              "f1": 0.38746438746438744,
+              "precision": 0.272,
+              "recall": 0.6732673267326733
+            },
+            "held_out_race": "2022_Abu_Dhabi",
+            "n_test": 962
+          },
+          {
+            "roc_auc": 0.8228,
+            "pr_auc": 0.4709,
+            "threshold": 0.5,
+            "f1": 0.4388,
+            "precision": 0.3162,
+            "recall": 0.7167,
+            "accuracy": 0.7349,
+            "confusion_matrix": {
+              "tn": 524,
+              "fp": 186,
+              "fn": 34,
+              "tp": 86
+            },
+            "metrics_at_0.5": {
+              "f1": 0.4387755102040816,
+              "precision": 0.3161764705882353,
+              "recall": 0.7166666666666667
+            },
+            "held_out_race": "2022_Austrian",
+            "n_test": 830
+          },
+          {
+            "roc_auc": 0.8187,
+            "pr_auc": 0.5968,
+            "threshold": 0.5,
+            "f1": 0.5455,
+            "precision": 0.4758,
+            "recall": 0.6391,
+            "accuracy": 0.78,
+            "confusion_matrix": {
+              "tn": 530,
+              "fp": 119,
+              "fn": 61,
+              "tp": 108
+            },
+            "metrics_at_0.5": {
+              "f1": 0.5454545454545454,
+              "precision": 0.47577092511013214,
+              "recall": 0.6390532544378699
+            },
+            "held_out_race": "2022_Bahrain",
+            "n_test": 818
+          },
+          {
+            "roc_auc": 0.7092,
+            "pr_auc": 0.3578,
+            "threshold": 0.5,
+            "f1": 0.3937,
+            "precision": 0.2994,
+            "recall": 0.5747,
+            "accuracy": 0.7425,
+            "confusion_matrix": {
+              "tn": 394,
+              "fp": 117,
+              "fn": 37,
+              "tp": 50
+            },
+            "metrics_at_0.5": {
+              "f1": 0.3937007874015748,
+              "precision": 0.2994011976047904,
+              "recall": 0.5747126436781609
+            },
+            "held_out_race": "2022_British",
+            "n_test": 598
+          },
+          {
+            "roc_auc": 0.7577,
+            "pr_auc": 0.335,
+            "threshold": 0.5,
+            "f1": 0.3181,
+            "precision": 0.2092,
+            "recall": 0.6629,
+            "accuracy": 0.6723,
+            "confusion_matrix": {
+              "tn": 460,
+              "fp": 223,
+              "fn": 30,
+              "tp": 59
+            },
+            "metrics_at_0.5": {
+              "f1": 0.31805929919137466,
+              "precision": 0.20921985815602837,
+              "recall": 0.6629213483146067
+            },
+            "held_out_race": "2022_Italian",
+            "n_test": 772
+          },
+          {
+            "roc_auc": 0.8293,
+            "pr_auc": 0.4854,
+            "threshold": 0.5,
+            "f1": 0.4867,
+            "precision": 0.393,
+            "recall": 0.6392,
+            "accuracy": 0.7932,
+            "confusion_matrix": {
+              "tn": 716,
+              "fp": 156,
+              "fn": 57,
+              "tp": 101
+            },
+            "metrics_at_0.5": {
+              "f1": 0.4867469879518072,
+              "precision": 0.39299610894941633,
+              "recall": 0.6392405063291139
+            },
+            "held_out_race": "2022_Spanish",
+            "n_test": 1030
+          }
+        ]
+      },
+      "LightGBM": {
+        "tuned": true,
+        "roc_auc": 0.7704,
+        "pr_auc": 0.3527,
+        "f1_at_0.5": 0.3996,
+        "precision_at_0.5": 0.2907,
+        "recall_at_0.5": 0.6387,
+        "accuracy_at_0.5": 0.7293,
+        "f1_tuned_threshold": 0.3996,
+        "precision_tuned_threshold": 0.2907,
+        "recall_tuned_threshold": 0.6387,
+        "roc_auc_mean_by_race": 0.7834,
+        "roc_auc_std_by_race": 0.0531,
+        "confusion_matrix_at_0.5": {
+          "tn": 4215,
+          "fp": 1449,
+          "fn": 336,
+          "tp": 594
+        },
+        "folds": [
+          {
+            "roc_auc": 0.7564,
+            "pr_auc": 0.3612,
+            "threshold": 0.5,
+            "f1": 0.2641,
+            "precision": 0.1672,
+            "recall": 0.6279,
+            "accuracy": 0.6219,
+            "confusion_matrix": {
+              "tn": 441,
+              "fp": 269,
+              "fn": 32,
+              "tp": 54
+            },
+            "metrics_at_0.5": {
+              "f1": 0.26405867970660146,
+              "precision": 0.16718266253869968,
+              "recall": 0.627906976744186
+            },
+            "held_out_race": "2021_Abu_Dhabi",
+            "n_test": 796
+          },
+          {
+            "roc_auc": 0.8539,
+            "pr_auc": 0.5967,
+            "threshold": 0.5,
+            "f1": 0.4246,
+            "precision": 0.2786,
+            "recall": 0.8917,
+            "accuracy": 0.632,
+            "confusion_matrix": {
+              "tn": 391,
+              "fp": 277,
+              "fn": 13,
+              "tp": 107
+            },
+            "metrics_at_0.5": {
+              "f1": 0.4246031746031746,
+              "precision": 0.2786458333333333,
+              "recall": 0.8916666666666667
+            },
+            "held_out_race": "2021_Bahrain",
+            "n_test": 788
+          },
+          {
+            "roc_auc": 0.7681,
+            "pr_auc": 0.21,
+            "threshold": 0.5,
+            "f1": 0.2924,
+            "precision": 0.22,
+            "recall": 0.4356,
+            "accuracy": 0.7786,
+            "confusion_matrix": {
+              "tn": 705,
+              "fp": 156,
+              "fn": 57,
+              "tp": 44
+            },
+            "metrics_at_0.5": {
+              "f1": 0.292358803986711,
+              "precision": 0.22,
+              "recall": 0.43564356435643564
+            },
+            "held_out_race": "2022_Abu_Dhabi",
+            "n_test": 962
+          },
+          {
+            "roc_auc": 0.8166,
+            "pr_auc": 0.4166,
+            "threshold": 0.5,
+            "f1": 0.4223,
+            "precision": 0.2979,
+            "recall": 0.725,
+            "accuracy": 0.7133,
+            "confusion_matrix": {
+              "tn": 505,
+              "fp": 205,
+              "fn": 33,
+              "tp": 87
+            },
+            "metrics_at_0.5": {
+              "f1": 0.4223300970873786,
+              "precision": 0.2979452054794521,
+              "recall": 0.725
+            },
+            "held_out_race": "2022_Austrian",
+            "n_test": 830
+          },
+          {
+            "roc_auc": 0.8349,
+            "pr_auc": 0.625,
+            "threshold": 0.5,
+            "f1": 0.5781,
+            "precision": 0.5163,
+            "recall": 0.6568,
+            "accuracy": 0.802,
+            "confusion_matrix": {
+              "tn": 545,
+              "fp": 104,
+              "fn": 58,
+              "tp": 111
+            },
+            "metrics_at_0.5": {
+              "f1": 0.578125,
+              "precision": 0.5162790697674419,
+              "recall": 0.6568047337278107
+            },
+            "held_out_race": "2022_Bahrain",
+            "n_test": 818
+          },
+          {
+            "roc_auc": 0.6981,
+            "pr_auc": 0.32,
+            "threshold": 0.5,
+            "f1": 0.3882,
+            "precision": 0.3067,
+            "recall": 0.5287,
+            "accuracy": 0.7575,
+            "confusion_matrix": {
+              "tn": 407,
+              "fp": 104,
+              "fn": 41,
+              "tp": 46
+            },
+            "metrics_at_0.5": {
+              "f1": 0.3881856540084388,
+              "precision": 0.30666666666666664,
+              "recall": 0.5287356321839081
+            },
+            "held_out_race": "2022_British",
+            "n_test": 598
+          },
+          {
+            "roc_auc": 0.7185,
+            "pr_auc": 0.3685,
+            "threshold": 0.5,
+            "f1": 0.3304,
+            "precision": 0.224,
+            "recall": 0.6292,
+            "accuracy": 0.706,
+            "confusion_matrix": {
+              "tn": 489,
+              "fp": 194,
+              "fn": 33,
+              "tp": 56
+            },
+            "metrics_at_0.5": {
+              "f1": 0.3303834808259587,
+              "precision": 0.224,
+              "recall": 0.6292134831460674
+            },
+            "held_out_race": "2022_Italian",
+            "n_test": 772
+          },
+          {
+            "roc_auc": 0.8204,
+            "pr_auc": 0.4661,
+            "threshold": 0.5,
+            "f1": 0.4599,
+            "precision": 0.3886,
+            "recall": 0.5633,
+            "accuracy": 0.7971,
+            "confusion_matrix": {
+              "tn": 732,
+              "fp": 140,
+              "fn": 69,
+              "tp": 89
+            },
+            "metrics_at_0.5": {
+              "f1": 0.4599483204134367,
+              "precision": 0.388646288209607,
+              "recall": 0.5632911392405063
+            },
+            "held_out_race": "2022_Spanish",
+            "n_test": 1030
+          }
+        ]
+      },
+      "XGBoost": {
+        "tuned": true,
+        "roc_auc": 0.7798,
+        "pr_auc": 0.3653,
+        "f1_at_0.5": 0.4131,
+        "precision_at_0.5": 0.2955,
+        "recall_at_0.5": 0.686,
+        "accuracy_at_0.5": 0.7251,
+        "f1_tuned_threshold": 0.4131,
+        "precision_tuned_threshold": 0.2955,
+        "recall_tuned_threshold": 0.686,
+        "roc_auc_mean_by_race": 0.7886,
+        "roc_auc_std_by_race": 0.0562,
+        "confusion_matrix_at_0.5": {
+          "tn": 4143,
+          "fp": 1521,
+          "fn": 292,
+          "tp": 638
+        },
+        "folds": [
+          {
+            "roc_auc": 0.7603,
+            "pr_auc": 0.3811,
+            "threshold": 0.5,
+            "f1": 0.29,
+            "precision": 0.1847,
+            "recall": 0.6744,
+            "accuracy": 0.6432,
+            "confusion_matrix": {
+              "tn": 454,
+              "fp": 256,
+              "fn": 28,
+              "tp": 58
+            },
+            "metrics_at_0.5": {
+              "f1": 0.29,
+              "precision": 0.18471337579617833,
+              "recall": 0.6744186046511628
+            },
+            "held_out_race": "2021_Abu_Dhabi",
+            "n_test": 796
+          },
+          {
+            "roc_auc": 0.8728,
+            "pr_auc": 0.5894,
+            "threshold": 0.5,
+            "f1": 0.4683,
+            "precision": 0.3175,
+            "recall": 0.8917,
+            "accuracy": 0.6916,
+            "confusion_matrix": {
+              "tn": 438,
+              "fp": 230,
+              "fn": 13,
+              "tp": 107
+            },
+            "metrics_at_0.5": {
+              "f1": 0.4682713347921225,
+              "precision": 0.31750741839762614,
+              "recall": 0.8916666666666667
+            },
+            "held_out_race": "2021_Bahrain",
+            "n_test": 788
+          },
+          {
+            "roc_auc": 0.7952,
+            "pr_auc": 0.2365,
+            "threshold": 0.5,
+            "f1": 0.3576,
+            "precision": 0.2687,
+            "recall": 0.5347,
+            "accuracy": 0.7983,
+            "confusion_matrix": {
+              "tn": 714,
+              "fp": 147,
+              "fn": 47,
+              "tp": 54
+            },
+            "metrics_at_0.5": {
+              "f1": 0.3576158940397351,
+              "precision": 0.26865671641791045,
+              "recall": 0.5346534653465347
+            },
+            "held_out_race": "2022_Abu_Dhabi",
+            "n_test": 962
+          },
+          {
+            "roc_auc": 0.8069,
+            "pr_auc": 0.3806,
+            "threshold": 0.5,
+            "f1": 0.4153,
+            "precision": 0.2784,
+            "recall": 0.8167,
+            "accuracy": 0.6675,
+            "confusion_matrix": {
+              "tn": 456,
+              "fp": 254,
+              "fn": 22,
+              "tp": 98
+            },
+            "metrics_at_0.5": {
+              "f1": 0.4152542372881356,
+              "precision": 0.2784090909090909,
+              "recall": 0.8166666666666667
+            },
+            "held_out_race": "2022_Austrian",
+            "n_test": 830
+          },
+          {
+            "roc_auc": 0.834,
+            "pr_auc": 0.6234,
+            "threshold": 0.5,
+            "f1": 0.5641,
+            "precision": 0.4977,
+            "recall": 0.6509,
+            "accuracy": 0.7922,
+            "confusion_matrix": {
+              "tn": 538,
+              "fp": 111,
+              "fn": 59,
+              "tp": 110
+            },
+            "metrics_at_0.5": {
+              "f1": 0.5641025641025641,
+              "precision": 0.497737556561086,
+              "recall": 0.650887573964497
+            },
+            "held_out_race": "2022_Bahrain",
+            "n_test": 818
+          },
+          {
+            "roc_auc": 0.6956,
+            "pr_auc": 0.3029,
+            "threshold": 0.5,
+            "f1": 0.3764,
+            "precision": 0.2772,
+            "recall": 0.5862,
+            "accuracy": 0.7174,
+            "confusion_matrix": {
+              "tn": 378,
+              "fp": 133,
+              "fn": 36,
+              "tp": 51
+            },
+            "metrics_at_0.5": {
+              "f1": 0.3763837638376384,
+              "precision": 0.27717391304347827,
+              "recall": 0.5862068965517241
+            },
+            "held_out_race": "2022_British",
+            "n_test": 598
+          },
+          {
+            "roc_auc": 0.7183,
+            "pr_auc": 0.3312,
+            "threshold": 0.5,
+            "f1": 0.324,
+            "precision": 0.2156,
+            "recall": 0.6517,
+            "accuracy": 0.6865,
+            "confusion_matrix": {
+              "tn": 472,
+              "fp": 211,
+              "fn": 31,
+              "tp": 58
+            },
+            "metrics_at_0.5": {
+              "f1": 0.3240223463687151,
+              "precision": 0.21561338289962825,
+              "recall": 0.651685393258427
+            },
+            "held_out_race": "2022_Italian",
+            "n_test": 772
+          },
+          {
+            "roc_auc": 0.8258,
+            "pr_auc": 0.4789,
+            "threshold": 0.5,
+            "f1": 0.4647,
+            "precision": 0.363,
+            "recall": 0.6456,
+            "accuracy": 0.7718,
+            "confusion_matrix": {
+              "tn": 693,
+              "fp": 179,
+              "fn": 56,
+              "tp": 102
+            },
+            "metrics_at_0.5": {
+              "f1": 0.4646924829157175,
+              "precision": 0.36298932384341637,
+              "recall": 0.6455696202531646
+            },
+            "held_out_race": "2022_Spanish",
+            "n_test": 1030
+          }
+        ]
+      }
+    }
+  },
+  "versions": {
+    "python": "3.13.5",
+    "scikit_learn": "1.10.0",
+    "pandas": "3.1.2"
+  },
+  "runtime_s": 1188.0
+}

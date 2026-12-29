@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="es" data-i18n-base="/i18n" data-i18n-title="notFound.title">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Página no encontrada · F1 Telemetry Lab</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/styles.css">
+  <script src="/js/i18n.js" defer></script>
+</head>
+<body>
+  <main class="not-found">
+    <div class="lang-switch" role="group" data-i18n-attr="aria-label:lang.label" aria-label="Idioma">
+      <button type="button" data-lang="es" aria-pressed="true">ES</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      <button type="button" data-lang="pt" aria-pressed="false">PT</button>
+    </div>
+    <p class="kicker">F1 Telemetry Lab</p>
+    <h1 data-i18n="notFound.heading">Esta página no existe</h1>
+    <p data-i18n="notFound.body">Vuelve al dashboard para ver la telemetría, los modelos y las gráficas.</p>
+    <a class="btn" href="/" data-i18n="notFound.home">Ir al inicio</a>
+  </main>
+  <script>
+    window.addEventListener("DOMContentLoaded", () => I18n.init());
+  </script>
+</body>
+</html>
