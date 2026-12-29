@@ -22,6 +22,31 @@
 - **Ventana de pit stop:** gana **HistGradientBoosting**, con **ROC-AUC de 0,7910** y **PR-AUC de 0,4246**.
 - **Caso de estudio:** la última vuelta de Abu Dabi 2021, Max Verstappen contra Lewis Hamilton.
 
+## Dashboard web
+
+Hay un sitio estático en [`site/`](site/) que muestra estos mismos resultados en el navegador: el duelo de Abu Dabi 2021, las métricas de los modelos, la degradación de neumáticos y la galería de PNG. No instala las dependencias de Python ni reentrena nada.
+
+El dashboard es multiidioma: **Español** (por defecto), **English** y **Português**. El selector está en el encabezado; el idioma se guarda en `localStorage`. Si no hay preferencia guardada, se usa el idioma del navegador y, si no es uno de esos tres, el español. Los textos de la interfaz, las etiquetas de los gráficos y los nombres de las métricas salen de `site/i18n/es.json`, `en.json` y `pt.json`.
+
+```bash
+bash site/build.sh
+python3 -m http.server 4173 --directory site
+```
+
+Luego abre `http://127.0.0.1:4173`. El script copia a `site/assets/` y `site/data/` las gráficas de `outputs/` y [`models/metrics.json`](models/metrics.json).
+
+Para publicarlo en **Vercel**:
+
+| Ajuste | Valor |
+|---|---|
+| Framework Preset | Other |
+| Root Directory | `.` (raíz del repositorio) |
+| Install Command | `echo 'Sitio estático: se omite pip y requirements.txt'` |
+| Build Command | `bash site/build.sh` |
+| Output Directory | `site` |
+
+[`vercel.json`](vercel.json) fija esos valores (`framework: null`) para que Vercel no detecte `requirements.txt` como una aplicación Python. [`.vercelignore`](.vercelignore) deja fuera el código, el dataset y los `.joblib`.
+
 ---
 
 ## 📊 Datos
@@ -269,6 +294,9 @@ f1-telemetry-lab/
 │   ├── metrics.json          # Métricas de todos los modelos
 │   └── oof_predictions.csv   # Predicciones out-of-fold de los ganadores
 ├── outputs/                  # Gráficas PNG y resultados JSON/CSV
+├── site/                     # Dashboard web estático (HTML/CSS/JS, i18n ES/EN/PT)
+├── vercel.json               # Publicación del dashboard en Vercel
+├── .vercelignore
 └── fastf1_cache/             # Caché local de FastF1 (no se versiona)
 ```
 

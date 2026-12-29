@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="es" data-i18n-title="meta.title">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>F1 Telemetry Lab · Dashboard</title>
+  <meta name="description" content="Dashboard estático de F1 Telemetry Lab: telemetría de Abu Dabi 2021, modelos de Machine Learning y degradación de neumáticos." data-i18n-attr="content:meta.description">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Titillium+Web:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
+  <script src="js/i18n.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap nav">
+      <a class="brand" href="#inicio">
+        <span class="brand-mark">F1</span>
+        <span>TELEMETRY LAB</span>
+      </a>
+      <nav class="nav-links" data-i18n-attr="aria-label:nav.aria" aria-label="Secciones">
+        <a href="#duelo" data-i18n="nav.duel">Duelo</a>
+        <a href="#telemetria" data-i18n="nav.telemetry">Telemetría</a>
+        <a href="#modelos" data-i18n="nav.models">Modelos</a>
+        <a href="#neumaticos" data-i18n="nav.tyres">Neumáticos</a>
+        <a href="#galeria" data-i18n="nav.gallery">Galería</a>
+      </nav>
+      <div class="lang-switch" role="group" data-i18n-attr="aria-label:lang.label" aria-label="Idioma">
+        <button type="button" data-lang="es" aria-pressed="true">ES</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+        <button type="button" data-lang="pt" aria-pressed="false">PT</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero wrap" id="inicio">
+      <p class="kicker" data-i18n="hero.kicker">Ciencia de datos · Fórmula 1</p>
+      <h1 data-i18n="hero.title">Telemetría, ritmo y boxes en un solo tablero</h1>
+      <p class="lead" data-i18n="hero.lead">
+        Resultados ya calculados de 8 carreras, 6.964 vueltas limpias y el caso de estudio
+        de Abu Dabi 2021: la última vuelta de Max Verstappen contra Lewis Hamilton.
+        Este sitio es estático: no reentrena modelos ni instala Python.
+      </p>
+      <div class="stat-grid" id="hero-stats">
+        <article class="stat"><strong>8</strong><span data-i18n="hero.races">Carreras</span><em data-i18n="hero.racesHint">2021 y 2022, en seco</em></article>
+        <article class="stat"><strong id="stat-laps">6.964</strong><span data-i18n="hero.laps">Vueltas limpias</span><em data-i18n="hero.lapsHint">Tras filtros de FastF1</em></article>
+        <article class="stat"><strong>Ridge</strong><span data-i18n="hero.bestPace">Mejor modelo de ritmo</span><em data-i18n="hero.bestPaceHint">MAE 0,687 s · R² 0,536</em></article>
+        <article class="stat"><strong id="stat-auc">0,791</strong><span data-i18n="hero.pitAuc">ROC-AUC pit stop</span><em data-i18n="hero.pitAucHint">HistGradientBoosting</em></article>
+      </div>
+      <p class="status" id="load-status" data-i18n="hero.loading">Cargando resultados…</p>
+    </section>
+
+    <section class="wrap" id="duelo">
+      <div class="section-head">
+        <div>
+          <p class="kicker" data-i18n="duel.kicker">Caso de estudio</p>
+          <h2 data-i18n="duel.title">Abu Dabi 2021 · Vuelta 58</h2>
+          <p data-i18n="duel.lead">Verstappen ganó la vuelta en dos momentos: el adelantamiento a la salida de la curva 5 y el sector 3, donde sacó 2,256 s.</p>
+        </div>
+      </div>
+      <div class="driver-grid" id="driver-cards"></div>
+      <article class="card story">
+        <h3 data-i18n="duel.storyTitle">Dónde se decidió la carrera</h3>
+        <ol>
+          <li data-i18n="duel.story1">Hamilton empezó la vuelta con 0,456 s de ventaja. Verstappen pasó a liderar a los 1.466 m, a la salida de la curva 5.</li>
+          <li data-i18n="duel.story2">Hamilton recuperó en la recta trasera (319 km/h frente a 308 km/h) y ambos llegaron igualados al final del sector 2.</li>
+          <li data-i18n="duel.story3">En el sector 3 Verstappen ganó 2,256 s, el 83,2 % de los 2,712 s de diferencia total, y cruzó la meta 2,256 s antes.</li>
+        </ol>
+      </article>
+    </section>
+
+    <section class="wrap" id="telemetria">
+      <div class="section-head">
+        <div>
+          <p class="kicker" data-i18n="telemetry.kicker">Comparación interactiva</p>
+          <h2 data-i18n="telemetry.title">Telemetría de la vuelta 58</h2>
+          <p data-i18n="telemetry.lead">Series alineadas por fracción de vuelta, reducidas a 400 puntos. El delta negativo significa que Verstappen iba más rápido hasta ese punto.</p>
+        </div>
+      </div>
+      <div class="chart-toolbar" id="telemetry-tabs">
+        <button class="chip active" data-chart="speed" type="button" data-i18n="telemetry.tabSpeed">Velocidad</button>
+        <button class="chip" data-chart="delta" type="button" data-i18n="telemetry.tabDelta">Delta</button>
+        <button class="chip" data-chart="gap" type="button" data-i18n="telemetry.tabGap">Gap en pista</button>
+        <button class="chip" data-chart="throttle" type="button" data-i18n="telemetry.tabThrottle">Acelerador</button>
+        <button class="chip" data-chart="corners" type="button" data-i18n="telemetry.tabCorners">Mínimas en curva</button>
+      </div>
+      <div class="chart-grid">
+        <article class="chart-card">
+          <h3 id="telemetry-title">Velocidad (km/h)</h3>
+          <p id="telemetry-caption">VER en azul, HAM en turquesa. Distancia de referencia: Verstappen.</p>
+          <div class="chart-box tall"><canvas id="chart-telemetry"></canvas></div>
+        </article>
+        <article class="chart-card">
+          <h3 data-i18n="telemetry.miniTitle">Mini-sectores</h3>
+          <p data-i18n="telemetry.miniCaption">Quién ganó tiempo en cada uno de los 30 tramos.</p>
+          <div class="chart-box tall"><canvas id="chart-minisectors"></canvas></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="wrap" id="modelos">
+      <div class="section-head">
+        <div>
+          <p class="kicker" data-i18n="models.kicker">Machine Learning</p>
+          <h2 data-i18n="models.title">Métricas out-of-fold</h2>
+          <p data-i18n="models.lead">Validación Leave-One-Race-Out. El ganador de ritmo se elige por MAE; el de ventana de pit, por ROC-AUC.</p>
+        </div>
+      </div>
+      <div class="metric-grid" id="model-metrics"></div>
+      <div class="chart-grid" style="margin-top:16px">
+        <article class="chart-card">
+          <h3 data-i18n="models.maeTitle">MAE de tiempo de vuelta</h3>
+          <p data-i18n="models.maeCaption">Menor es mejor. Ridge reduce el error un 34,2 % frente al modelo base.</p>
+          <div class="chart-box"><canvas id="chart-mae"></canvas></div>
+        </article>
+        <article class="chart-card">
+          <h3 data-i18n="models.aucTitle">ROC-AUC de pit en 3 vueltas</h3>
+          <p data-i18n="models.aucCaption">Mayor es mejor. El 14,1 % de las vueltas evaluadas son positivas.</p>
+          <div class="chart-box"><canvas id="chart-auc"></canvas></div>
+        </article>
+      </div>
+      <div class="chart-grid" style="margin-top:16px">
+        <article class="chart-card">
+          <h3 data-i18n="models.rocTitle">Curvas ROC</h3>
+          <p data-i18n="models.rocCaption">HistGradientBoosting usa la validación anidada exacta. El resto es una CV auxiliar para dibujar la curva.</p>
+          <div class="chart-box tall"><canvas id="chart-roc"></canvas></div>
+        </article>
+        <article class="chart-card">
+          <h3 data-i18n="models.importanceTitle">Importancia por permutación</h3>
+          <p data-i18n="models.importanceCaption">Interpretación sobre el modelo final. En clasificación manda la edad del neumático.</p>
+          <div class="chart-toolbar">
+            <button class="chip active" data-importance="classification" type="button" data-i18n="models.tabPit">Pit stop</button>
+            <button class="chip" data-importance="regression" type="button" data-i18n="models.tabPace">Ritmo</button>
+          </div>
+          <div class="chart-box"><canvas id="chart-importance"></canvas></div>
+        </article>
+      </div>
+      <div class="table-card" style="margin-top:16px">
+        <table>
+          <thead>
+            <tr>
+              <th data-i18n="models.regression">Regresión</th>
+              <th class="num" data-i18n="models.mae">MAE (s)</th>
+              <th class="num" data-i18n="models.rmse">RMSE (s)</th>
+              <th class="num" data-i18n="models.r2">R²</th>
+            </tr>
+          </thead>
+          <tbody id="table-regression"></tbody>
+        </table>
+      </div>
+      <div class="table-card" style="margin-top:16px">
+        <table>
+          <thead>
+            <tr>
+              <th data-i18n="models.classification">Clasificación</th>
+              <th class="num" data-i18n="models.rocAuc">ROC-AUC</th>
+              <th class="num" data-i18n="models.prAucCol">PR-AUC</th>
+              <th class="num" data-i18n="models.f1">F1</th>
+              <th class="num" data-i18n="models.precision">Precisión</th>
+              <th class="num" data-i18n="models.recall">Recall</th>
+            </tr>
+          </thead>
+          <tbody id="table-classification"></tbody>
+        </table>
+      </div>
+      <p class="note" data-i18n="models.note">Los clasificadores usan pesos por clase. La precisión del ganador es 0,298: detecta muchas paradas, pero también genera falsas alarmas. El umbral guardado del modelo final es 0,63; las tablas usan 0,5.</p>
+    </section>
+
+    <section class="wrap" id="neumaticos">
+      <div class="section-head">
+        <div>
+          <p class="kicker" data-i18n="tyres.kicker">Stints</p>
+          <h2 data-i18n="tyres.title">Degradación de neumáticos</h2>
+          <p data-i18n="tyres.lead">Pérdida de ritmo por edad, descontando el avance de carrera. En estos datos no aparece una caída brusca clara.</p>
+        </div>
+      </div>
+      <div class="insight-grid" id="tyre-cards"></div>
+      <article class="chart-card" style="margin-top:16px">
+        <h3 data-i18n="tyres.chartTitle">Pérdida acumulada real vs modelo</h3>
+        <p data-i18n="tyres.chartCaption">Puntos: media real. Línea continua: modelo de degradación. Línea discontinua: predicción de Ridge.</p>
+        <div class="chart-box tall"><canvas id="chart-tyres"></canvas></div>
+      </article>
+    </section>
+
+    <section class="wrap" id="galeria">
+      <div class="section-head">
+        <div>
+          <p class="kicker" data-i18n="gallery.kicker">Resultados publicados</p>
+          <h2 data-i18n="gallery.title">Galería de gráficas</h2>
+          <p data-i18n="gallery.lead">PNG generados por el laboratorio. Pulsa cualquiera para verla a tamaño completo.</p>
+        </div>
+      </div>
+      <div class="gallery-grid" id="gallery"></div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p class="credits">Carlos Alfredo Ibañez Ortiz y Adriana Olivares</p>
+      <p data-i18n="footer.source">Fuente: cronometraje oficial de Fórmula 1 vía FastF1. Proyecto independiente, sin afiliación con Formula 1.</p>
+    </div>
+  </footer>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" data-i18n-attr="aria-label:gallery.dialog" aria-label="Gráfica ampliada">
+    <button type="button" id="lightbox-close" data-i18n="gallery.close">Cerrar</button>
+    <img id="lightbox-image" alt="">
+  </div>
+</body>
+</html>
