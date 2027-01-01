@@ -308,4 +308,4 @@ f1-telemetry-lab/
 
 ---
 
-**Carlos Alfredo Ibañez Ortiz y Adriana Olivares**
+**Carlos Alfredo Ibañez Ortiz · Kromilla Labs**

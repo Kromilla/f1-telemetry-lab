@@ -183,6 +183,7 @@
     "tyreCaption": "Real and modelled curves by compound"
   },
   "footer": {
+    "credits": "Carlos Alfredo Ibañez Ortiz · Kromilla Labs",
     "source": "Source: official Formula 1 timing via FastF1. Independent project, not affiliated with Formula 1."
   },
   "notFound": {

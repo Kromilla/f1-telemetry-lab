@@ -12,12 +12,12 @@ const COLORS = {
 };
 
 const GALLERY = [
-  { src: "assets/abu_dhabi_2021_telemetry.png", titleKey: "gallery.telemetryTitle", captionKey: "gallery.telemetryCaption" },
-  { src: "assets/abu_dhabi_2021_track_dominance.png", titleKey: "gallery.trackTitle", captionKey: "gallery.trackCaption" },
-  { src: "assets/abu_dhabi_2021_reel_9x16.png", titleKey: "gallery.reelTitle", captionKey: "gallery.reelCaption", portrait: true },
-  { src: "assets/model_benchmark_dashboard.png", titleKey: "gallery.benchmarkTitle", captionKey: "gallery.benchmarkCaption" },
-  { src: "assets/pit_window_dashboard.png", titleKey: "gallery.pitTitle", captionKey: "gallery.pitCaption" },
-  { src: "assets/tire_degradation_curves.png", titleKey: "gallery.tyreTitle", captionKey: "gallery.tyreCaption" },
+  { src: "assets/abu_dhabi_2021_telemetry.png", titleKey: "gallery.telemetryTitle", captionKey: "gallery.telemetryCaption", width: 1920, height: 1080 },
+  { src: "assets/abu_dhabi_2021_track_dominance.png", titleKey: "gallery.trackTitle", captionKey: "gallery.trackCaption", width: 1920, height: 1080 },
+  { src: "assets/abu_dhabi_2021_reel_9x16.png", titleKey: "gallery.reelTitle", captionKey: "gallery.reelCaption", portrait: true, width: 1080, height: 1920 },
+  { src: "assets/model_benchmark_dashboard.png", titleKey: "gallery.benchmarkTitle", captionKey: "gallery.benchmarkCaption", width: 1920, height: 1080 },
+  { src: "assets/pit_window_dashboard.png", titleKey: "gallery.pitTitle", captionKey: "gallery.pitCaption", width: 1920, height: 1080 },
+  { src: "assets/tire_degradation_curves.png", titleKey: "gallery.tyreTitle", captionKey: "gallery.tyreCaption", width: 1920, height: 1080 },
 ];
 
 const charts = {};
@@ -457,7 +457,9 @@ function renderGallery() {
     const title = t(item.titleKey);
     return `
     <button class="gallery-item ${item.portrait ? "portrait" : ""}" type="button" data-src="${item.src}" data-alt="${title}">
-      <img src="${item.src}" alt="${title}">
+      <span class="gallery-thumb">
+        <img src="${item.src}" alt="${title}" width="${item.width}" height="${item.height}" loading="lazy" decoding="async">
+      </span>
       <figcaption>
         <strong>${title}</strong>
         <span>${t(item.captionKey)}</span>
@@ -471,16 +473,28 @@ function bindLightbox() {
   const host = document.getElementById("gallery");
   const lightbox = document.getElementById("lightbox");
   const image = document.getElementById("lightbox-image");
+  const closeBtn = document.getElementById("lightbox-close");
+
+  function closeLightbox() {
+    lightbox.classList.remove("open");
+    document.body.classList.remove("lightbox-open");
+  }
+
   host.addEventListener("click", (event) => {
     const button = event.target.closest(".gallery-item");
     if (!button) return;
     image.src = button.dataset.src;
     image.alt = button.dataset.alt;
     lightbox.classList.add("open");
+    document.body.classList.add("lightbox-open");
+    closeBtn.focus();
   });
-  document.getElementById("lightbox-close").addEventListener("click", () => lightbox.classList.remove("open"));
+  closeBtn.addEventListener("click", closeLightbox);
   lightbox.addEventListener("click", (event) => {
-    if (event.target === lightbox) lightbox.classList.remove("open");
+    if (event.target === lightbox) closeLightbox();
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && lightbox.classList.contains("open")) closeLightbox();
   });
 }
 
